@@ -20,6 +20,15 @@ const CurrencyConverter = () => {
     }
   }, [currencyOption, currencyTo, currencyFrom, currencyValue]);
 
+  const swapValue = () => {
+    const oldFrom = currencyFrom;
+    const oldTo = currencyTo;
+    const oldCurrencyValue = currencyValue;
+    setCurrencyFrom(oldTo);
+    setCurrencyTo(oldFrom);
+    setCurrencyValue(oldCurrencyValue);
+  };
+
   return (
     <>
       <div
@@ -39,11 +48,10 @@ const CurrencyConverter = () => {
                 currencyValue={currencyValue}
                 onCurrencyValue={setCurrencyValue}
                 setCurrencyChange={setCurrencyFrom}
-                // setConvertAmount={onAmountChange}
               />
             </div>
             <div className="col-12 d-flex justify-content-center">
-              <SwapButton />
+              <SwapButton swapValue={swapValue} />
             </div>
             <div className="col-12 ">
               <CurrencyInputField

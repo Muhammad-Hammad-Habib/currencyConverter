@@ -1,7 +1,11 @@
-const SwapButton = () => {
+const SwapButton = (props) => {
   return (
     <>
-      <button type="button" className="btn btn-primary ">
+      <button
+        type="button"
+        onClick={props.swapValue}
+        className="btn btn-primary "
+      >
         Swap
       </button>
     </>
